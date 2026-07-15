@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaGrow Plus - Boost Your Instagram</title>
+    <!-- Google Fonts & FontAwesome for icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-pink: #E1306C;
+            --gradient-pink: linear-gradient(45deg, #fccc63, #fbad50, #cd486b, #4c68d7);
+            --light-pink: #FFF0F5;
+            --white: #ffffff;
+            --dark-gray: #333333;
+            --light-gray: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: var(--white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.4rem;
+            background: linear-gradient(45deg, #E1306C, #C13584);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links li a.active, .nav-links li a:hover {
+            background-color: var(--primary-pink);
+            color: var(--white);
+        }
+
+        /* Container & Pages */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Page 1: Home Details */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-pink) 100%);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(225, 48, 108, 0.05);
+            margin-bottom: 50px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+        }
+
+        .hero h1 span {
+            color: var(--primary-pink);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .cta-btn {
+            background: linear-gradient(45deg, #E1306C, #C13584);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(225, 48, 108, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Page 1: Followers Cards Grid */
+        .grid-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .grid-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-pink);
+            margin: 8px auto 0;
+            border-radius: 2px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 2px solid var(--light-pink);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-pink);
+            box-shadow: 0 12px 25px rgba(225, 48, 108, 0.1);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: #ff4757;
+            color: white;
+            padding: 4px 30px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            transform: rotate(45deg);
+        }
+
+        .card .icon-box {
+            width: 70px;
+            height: 70px;
+            background: var(--light-pink);
+            color: var(--primary-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: var(--dark-gray);
+        }
+
+        .card .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-pink);
+            margin-bottom: 20px;
+        }
+
+        .card .price span {
+            font-size: 1rem;
+            color: #888;
+            font-weight: 400;
+        }
+
+        .buy-btn {
+            width: 100%;
+            background-color: var(--white);
+            border: 2px solid var(--primary-pink);
+            color: var(--primary-pink);
+            padding: 10px 0;
+            font-weight: 600;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .buy-btn:hover {
+            background-color: var(--primary-pink);
+            color: var(--white);
+        }
+
+        /* Page 2: Checkout & Order Form */
+        .checkout-box {
+            background-color: var(--white);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary-pink);
+        }
+
+        .summary-box {
+            background-color: var(--light-pink);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .summary-row.total {
+            border-top: 1px dashed var(--primary-pink);
+            padding-top: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-pink);
+        }
+
+        .proceed-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #E1306C, #C13584);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(225, 48, 108, 0.2);
+        }
+
+        /* Page 3: Payment Section */
+        .payment-box {
+            background-color: var(--white);
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .upi-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #e3f2fd;
+            color: #0b3c5d;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .upi-id-box {
+            background: var(--light-gray);
+            border: 2px dashed #ccc;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copy-btn {
+            background: none;
+            border: none;
+            color: var(--primary-pink);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background-color: #eee;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+        }
+
+        .payment-steps {
+            text-align: left;
+            margin: 25px 0;
+            background-color: var(--light-pink);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .payment-steps ol {
+            padding-left: 20px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .verify-btn {
+            width: 100%;
+            background-color: #2ed573;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(46, 213, 115, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--white);
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            border-top: 1px solid #eee;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Kept simple for raw code preview */
+            .hero h1 { font-size: 2rem; }
+            .checkout-box, .payment-box { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo-container" onclick="showPage('home')">
+            <!-- Dynamic Inline SVG Styled Similar to Uploaded Logo Theme -->
+            <svg width="40" height="40" viewBox="0 0 100 100" style="border-radius: 10px;">
+                <defs>
+                    <linearGradient id="instaGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#fccc63" />
+                        <stop offset="30%" stop-color="#fbad50" />
+                        <stop offset="70%" stop-color="#cd486b" />
+                        <stop offset="100%" stop-color="#4c68d7" />
+                    </linearGradient>
+                </defs>
+                <rect width="100" height="100" fill="url(#instaGrad)"/>
+                <circle cx="50" cy="50" r="25" fill="none" stroke="white" stroke-width="6"/>
+                <circle cx="70" cy="30" r="5" fill="white"/>
+                <path d="M 30 75 L 50 45 L 75 65" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="50" cy="50" r="12" fill="none" stroke="white" stroke-width="4"/>
+            </svg>
+            <span class="logo-text">InstaGrow Plus</span>
+        </div>
+        <ul class="nav-links">
+            <li><a id="nav-home" class="active" onclick="showPage('home')">Home / Plans</a></li>
+            <li><a id="nav-checkout" onclick="showPage('checkout')">Order Details</a></li>
+            <li><a id="nav-payment" onclick="showPage('payment')">Payment</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container">
+
+        <!-- PAGE 1: HOME & FOLLOWER SELECTION -->
+        <div id="page-home" class="page active">
+            <div class="hero">
+                <h1>Grow Your Instagram <span>Instantly!</span></h1>
+                <p>High quality followers, active delivery, and reliable services to boost your social presence.</p>
+                <button class="cta-btn" onclick="scrollToPlans()">View Custom Plans</button>
+            </div>
+
+            <h2 class="grid-title" id="plans-section">Select Your Followers Package</h2>
+            
+            <div class="pricing-grid" id="pricing-grid">
+                <!-- Dynamically Rendered via JS for clean handling -->
+            </div>
+        </div>
+
+        <!-- PAGE 2: CHECKOUT / USER DETAILS -->
+        <div id="page-checkout" class="page">
+            <div class="checkout-box">
+                <h2 style="margin-bottom: 25px; text-align: center; color: var(--primary-pink);">
+                    <i class="fa-solid fa-shopping-cart"></i> Complete Your Order
+                </h2>
+                
+                <div class="form-group">
+                    <label for="insta-username">Instagram Username or Profile Link</label>
+                    <input type="text" id="insta-username" placeholder="@username or https://instagram.com/..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="package-select">Selected Package</label>
+                    <select id="package-select" onchange="updateCheckoutSummary()">
+                        <!-- Dynamic options loaded via javascript -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-email">Email Address (For Order Updates)</label>
+                    <input type="email" id="user-email" placeholder="example@gmail.com">
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-row">
+                        <span>Service:</span>
+                        <span id="summary-followers">0 Followers</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery Time:</span>
+                        <span style="color: green; font-weight: bold;">Instant Delivery</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total Price:</span>
+                        <span id="summary-price">₹0</span>
+                    </div>
+                </div>
+
+                <button class="proceed-btn" onclick="proceedToPayment()">
+                    Proceed to Payment <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- PAGE 3: PAYMENT METHOD (UPI) -->
+        <div id="page-payment" class="page">
+            <div class="payment-box">
+                <div class="upi-badge">
+                    <i class="fa-solid fa-shield-halved"></i> Secured UPI Payment Gateway
+                </div>
+                
+                <h2 style="margin-bottom: 10px;">Pay Order Amount</h2>
+                <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary-pink); margin-bottom: 15px;" id="payment-amount">
+                    ₹0
+                </div>
+
+                <p style="color: #666; font-size: 0.95rem;">Please pay the exact amount using any UPI app (PhonePe, GooglePay, Paytm, FamPay).</p>
+
+                <!-- Specified UPI ID Setup -->
+                <div class="upi-id-box">
+                    <span id="upi-string">8439633308@fam</span>
+                    <button class="copy-btn" onclick="copyUPI()" title="Copy UPI ID">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+                <span id="copy-toast" style="font-size:0.8rem; color:green; display:none; margin-top:-15px; margin-bottom:15px;">Copied to clipboard!</span>
+
+                <!-- Interactive generated Pay Link for direct smart phone app switching -->
+                <div style="margin: 20px 0;">
+                    <a id="direct-upi-link" href="#" class="cta-btn" style="text-decoration:none; display:inline-block; font-size: 0.95rem; padding: 10px 20px; background: #4c68d7;">
+                        <i class="fa-solid fa-mobile-screen-button"></i> Pay Directly via UPI App
+                    </a>
+                </div>
+
+                <div class="payment-steps">
+                    <strong>Steps to Follow:</strong>
+                    <ol>
+                        <li>Copy the UPI ID or click 'Pay Directly'.</li>
+                        <li>Complete the transaction inside your preferred app.</li>
+                        <li>Enter the 12-digit UPI Ref No. / UTR down below for order confirmation.</li>
+                    </ol>
+                </div>
+
+                <div class="form-group" style="text-align: left;">
+                    <label for="utr-number">Enter UPI Transaction ID / UTR Number</label>
+                    <input type="text" id="utr-number" placeholder="e.g. 3489XXXXXXXX" maxlength="12">
+                </div>
+
+                <button class="verify-btn" onclick="verifyPayment()">
+                    <i class="fa-solid fa-circle-check"></i> Submit & Verify Payment
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Website Footer -->
+    <footer>
+        <p>&copy; 2026 InstaGrow Plus. All rights reserved. We are not affiliated with Instagram Inc.</p>
+    </footer>
+
+    <!-- Core Interactive Logic Script -->
+    <script>
+        // Data containing requested followers and pricing architecture
+        const packages = [
+            { followers: 100, price: 15, tag: "Starter" },
+            { followers: 250, price: 35, tag: "Budget" },
+            { followers: 500, price: 70, tag: "Popular" },
+            { followers: 1000, price: 140, tag: "Growth" },
+            { followers: 2500, price: 350, tag: "Super" },
+            { followers: 5000, price: 700, tag: "Deluxe" },
+            { followers: 10000, price: 1400, tag: "Viral" },
+            { followers: 25000, price: 3500, tag: "Influencer" },
+            { followers: 50000, price: 7000, tag: "Celebrity" },
+            { followers: 100000, price: 14000, tag: "Mega Master" }
+        ];
+
+        let selectedPackageIndex = 3; // Default 1000 followers selected initially
+
+        // Initialize elements on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPricingCards();
+            populateSelectDropdown();
+            updateCheckoutSummary();
+        });
+
+        // 3-Page Switching Controller Matrix
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach
